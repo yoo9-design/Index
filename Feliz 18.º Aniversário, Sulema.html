@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz 18.º Aniversário, Sulema ♥️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // Configuração de temas e animações Tailwind para uma estética romântica e festiva
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+          colors: {
+            wine: {
+              950: '#1f0810',
+              900: '#310d1b',
+              800: '#4a1428',
+              700: '#6b1d39',
+            },
+            gold: {
+              200: '#f5e1b5',
+              300: '#ebd093',
+              400: '#d8b263',
+              500: '#c4963c',
+            },
+            blush: {
+              50: '#fff6f8',
+              100: '#ffe9ef',
+              200: '#ffd0de',
+              300: '#fba8c1',
+            }
+          },
+          keyframes: {
+            floatParticle: {
+              '0%': { transform: 'translateY(105vh) rotate(0deg) scale(0.8)', opacity: '0' },
+              '15%': { opacity: '0.75' },
+              '85%': { opacity: '0.65' },
+              '100%': { transform: 'translateY(-15vh) rotate(24deg) scale(1.1)', opacity: '0' },
+            },
+            softPulse: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(216, 178, 99, 0.4)' },
+              '50%': { boxShadow: '0 0 28px 6px rgba(216, 178, 99, 0.25)' },
+            },
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(22px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          },
+          animation: {
+            softPulse: 'softPulse 2.8s ease-in-out infinite',
+            fadeUp: 'fadeUp 0.9s ease-out forwards',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    /* Canvas fixo de confetes e corações animados */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+    /* Partículas flutuantes sutis ao fundo */
+    .floating-heart {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatParticle linear infinite;
+      user-select: none;
+    }
+    /* Revelação suave ao fazer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Controlos deslizantes em tons dourados */
+    input[type="range"].gold-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 9999px;
+      background: rgba(235, 208, 147, 0.35);
+      outline: none;
+    }
+    input[type="range"].gold-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #d8b263;
+      cursor: pointer;
+      border: 2px solid #310d1b;
+    }
+    /* Cartões de carta em papel acetinado */
+    .letter-paper {
+      background: linear-gradient(180deg, #fffafb 0%, #fff3f6 100%);
+      box-shadow: 0 24px 60px -18px rgba(49, 13, 27, 0.45);
+    }
+  </style>
+</head>
+<body class="bg-wine-950 text-blush-50 antialiased pb-28 sm:pb-24 selection:bg-gold-400/30 selection:text-gold-200 overflow-x-hidden">
+
+  <!-- Fundo sutil de corações e brilhos dourados -->
+  <div id="ambient-particles" aria-hidden="true"></div>
+
+  <!-- Canvas de chuva de confetes e corações -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Aviso / Toast elegante (sem usar alert ou confirm) -->
+  <div id="toast" class="fixed top-5 right-4 left-4 sm:left-auto sm:max-w-sm z-50 hidden transition-all duration-300">
+    <div class="flex items-start gap-3 rounded-2xl border border-gold-400/40 bg-wine-900/95 px-4 py-3 shadow-2xl backdrop-blur-md text-blush-50">
+      <span id="toast-icon" class="text-xl leading-none mt-0.5">♥️</span>
+      <p id="toast-text" class="text-sm leading-snug flex-1"></p>
+      <button type="button" onclick="hideToast()" aria-label="Fechar aviso" class="text-gold-300/70 hover:text-gold-200 p-0.5">✕</button>
+    </div>
+  </div>
+
+  <!-- 1. ECRÃ DE ABERTURA / CABEÇALHO FESTIVO -->
+  <header class="relative min-h-[92vh] flex flex-col items-center justify-center px-5 py-16 text-center overflow-hidden border-b border-gold-400/20">
+    <!-- Luzes radiais em vinho, rosa suave e dourado -->
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(251,168,193,0.16),transparent_42%),radial-gradient(circle_at_80%_25%,rgba(216,178,99,0.16),transparent_40%),radial-gradient(circle_at_50%_85%,rgba(107,29,57,0.6),transparent_55%)]"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto space-y-7 animate-fadeUp">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-400/40 bg-wine-900/70 text-gold-200 text-xs sm:text-sm tracking-[0.2em] uppercase backdrop-blur-sm">
+        <span>✨</span>
+        <span>Edição Especial • 18 Anos</span>
+        <span>✨</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold leading-[1.08] tracking-tight text-blush-50">
+        Feliz 18.º Aniversário,
+        <span class="block mt-1 bg-gradient-to-r from-blush-200 via-gold-200 to-gold-400 bg-clip-text text-transparent">
+          Sulema ♥️🎊
+        </span>
+      </h1>
+
+      <p class="font-serif italic text-xl sm:text-2xl text-blush-200/90 max-w-xl mx-auto leading-relaxed">
+        “Uma celebração especial para o amor da minha vida”
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-3">
+        <button
+          id="open-surprise-btn"
+          type="button"
+          onclick="openSurprise()"
+          class="px-7 py-3.5 rounded-full bg-gradient-to-r from-gold-400 via-gold-300 to-gold-400 text-wine-950 font-semibold text-sm sm:text-base shadow-xl transition hover:brightness-110 active:scale-95 animate-softPulse"
+        >
+          🎁 Abrir a Surpresa
+        </button>
+
+        <a
+          href="#carta"
+          class="px-6 py-3.5 rounded-full border border-gold-300/40 bg-wine-900/60 hover:bg-wine-800/80 text-gold-200 font-medium text-sm sm:text-base transition active:scale-95"
+        >
+          Ler a tua carta ↓
+        </a>
+      </div>
+    </div>
+
+    <!-- Indicador suave de scroll -->
+    <div class="relative z-10 mt-14 text-gold-300/60 text-xs tracking-[0.25em] uppercase animate-bounce">
+      Desliza para ver
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-24">
+
+    <!-- 2. CARTA DE ANIVERSÁRIO DIVIDIDA EM 5 CARDS COM FOTOS ALEATÓRIAS E VÍDEOS -->
+    <section id="carta" class="reveal scroll-mt-20 space-y-10">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-300">Para a minha bebé</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-blush-50">A Nossa História em 5 Cards</h2>
+        <div class="w-20 h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto mt-3"></div>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button
+            type="button"
+            onclick="shuffleStoryPhotos()"
+            class="px-5 py-2.5 rounded-full bg-gold-400 hover:bg-gold-300 text-wine-950 font-semibold text-xs sm:text-sm shadow-lg transition active:scale-95"
+          >
+            🔀 Embaralhar fotos nos cards
+          </button>
+          <button
+            type="button"
+            onclick="copyDedication()"
+            class="px-5 py-2.5 rounded-full border border-gold-300/45 bg-wine-900/70 hover:bg-wine-800 text-gold-200 text-xs sm:text-sm font-medium transition active:scale-95"
+          >
+            📋 Copiar Dedicatória
+          </button>
+        </div>
+      </div>
+
+      <!-- Os 5 cards narrativos renderizados dinamicamente -->
+      <div id="story-cards-container" class="max-w-4xl mx-auto space-y-8">
+        <!-- Gerado via JavaScript -->
+      </div>
+    </section>
+
+    <!-- 3. GALERIA DE MEMÓRIAS (15 FOTOS E 5 VÍDEOS) -->
+    <section id="memorias" class="reveal scroll-mt-20 space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-300">Cada instante ao teu lado</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-blush-50">As Nossas Memórias</h2>
+        <p class="text-sm sm:text-base text-blush-200/80">
+          Os ficheiros abaixo estão pré-configurados com os nomes exatos enviados. Podes carregá-los de uma vez do teu dispositivo para pré-visualizar na hora ou colocá-los na mesma pasta do <span class="font-mono text-gold-200">index.html</span> ao publicar.
+        </p>
+      </div>
+
+      <!-- Barra de controlo da galeria: Separadores + Upload em lote -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 bg-wine-900/60 border border-gold-400/25 rounded-2xl p-3 sm:p-4 backdrop-blur-sm">
+        <div class="flex items-center gap-2 w-full md:w-auto justify-center">
+          <button
+            id="tab-photos"
+            type="button"
+            onclick="switchGalleryTab('photos')"
+            class="flex-1 md:flex-initial px-5 py-2.5 rounded-xl font-semibold text-sm transition bg-gold-400 text-wine-950 shadow"
+          >
+            Fotos (15)
+          </button>
+          <button
+            id="tab-videos"
+            type="button"
+            onclick="switchGalleryTab('videos')"
+            class="flex-1 md:flex-initial px-5 py-2.5 rounded-xl font-semibold text-sm transition bg-wine-800/70 text-blush-100 hover:bg-wine-800"
+          >
+            Vídeos (5)
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 w-full md:w-auto">
+          <label class="cursor-pointer inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blush-300 to-gold-300 text-wine-950 font-semibold text-sm shadow transition hover:brightness-105 active:scale-95">
+            <span>📂 Carregar todas as fotos e vídeos de uma vez</span>
+            <input id="batch-media-input" type="file" accept="image/*,video/*" multiple onchange="handleBatchMediaUpload(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Área de arrastar e largar -->
+      <div
+        id="media-dropzone"
+        ondragover="onDropzoneOver(event)"
+        ondragleave="onDropzoneLeave(event)"
+        ondrop="onDropzoneDrop(event)"
+        class="rounded-2xl border border-dashed border-gold-300/40 bg-wine-900/30 p-3.5 text-center text-xs sm:text-sm text-blush-200/80 transition"
+      >
+        Podes também arrastar e largar aqui as fotos (<span class="text-gold-200 font-medium">.jpg</span>) e vídeos (<span class="text-gold-200 font-medium">.mp4</span>) para os pré-visualizar imediatamente.
+      </div>
+
+      <!-- Grelha de Fotos (15) -->
+      <div id="photos-panel" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Gerado via JavaScript -->
+      </div>
+
+      <!-- Grelha de Vídeos (5) -->
+      <div id="videos-panel" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Gerado via JavaScript -->
+      </div>
+    </section>
+
+    <!-- 4. SECÇÃO FINAL DEDICADA: O MEU ÁUDIO PARA TI -->
+    <section id="audios" class="reveal scroll-mt-20 space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-300">No final, a minha voz</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-blush-50">O Meu Áudio Para Ti 🎙️</h2>
+        <p class="text-sm sm:text-base text-blush-200/80">
+          Grava o teu recado de voz pelo microfone ou importa o teu áudio já gravado, ouve com calma e descarrega o ficheiro de áudio final para guardares ou enviares.
+        </p>
+      </div>
+
+      <div class="max-w-3xl mx-auto rounded-3xl bg-wine-900/75 border border-gold-400/35 p-6 sm:p-9 shadow-2xl space-y-6">
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button
+            id="voice-record-btn"
+            type="button"
+            onclick="toggleVoiceRecording()"
+            class="px-5 py-3 rounded-2xl bg-blush-300 hover:bg-blush-200 text-wine-950 font-semibold text-sm flex items-center gap-2 transition active:scale-95 shadow"
+          >
+            <span id="voice-record-dot" class="w-2.5 h-2.5 rounded-full bg-wine-900"></span>
+            <span id="voice-record-label">Gravar mensagem de voz</span>
+          </button>
+
+          <label class="cursor-pointer px-5 py-3 rounded-2xl border border-gold-300/45 bg-wine-800/70 hover:bg-wine-800 text-gold-200 font-semibold text-sm flex items-center gap-2 transition active:scale-95">
+            <span>🎙️ Importar áudio (MP3, WAV, M4A, OGG)</span>
+            <input type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg" multiple onchange="handleVoiceFilesUpload(event)" class="hidden" />
+          </label>
+        </div>
+
+        <div id="recording-indicator" class="hidden items-center justify-between rounded-2xl border border-blush-300/40 bg-wine-950/70 px-4 py-3 text-sm text-blush-100">
+          <span class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-400 animate-ping"></span>
+            A gravar mensagem de voz...
+          </span>
+          <span id="recording-clock" class="font-mono text-gold-300">00:00</span>
+        </div>
+
+        <div id="voice-list" class="space-y-4">
+          <p id="voice-empty-hint" class="text-center text-sm text-blush-200/70 py-4">
+            Ainda não adicionaste o teu áudio final nesta sessão. Grava ou importa acima para ouvir e descarregar o ficheiro final.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GUIA DE PUBLICAÇÃO COMO INDEX.HTML E PARTILHA -->
+    <section id="partilha" class="reveal scroll-mt-20">
+      <div class="rounded-3xl bg-gradient-to-br from-wine-900/90 to-wine-800/70 border border-gold-400/30 p-6 sm:p-10 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-300">Pronto para publicar e enviar</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-blush-50">Como Publicar como index.html</h2>
+          </div>
+          <button
+            type="button"
+            onclick="downloadHtmlSource()"
+            class="self-start md:self-auto px-5 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-wine-950 font-semibold text-xs sm:text-sm shadow transition active:scale-95"
+          >
+            ⬇️ Guardar como index.html
+          </button>
+        </div>
+
+        <ol class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-blush-100/90">
+          <li class="rounded-2xl bg-wine-950/60 border border-gold-400/20 p-4 space-y-1.5">
+            <span class="inline-block font-mono text-xs text-gold-300">01 • PASTA / ZIP</span>
+            <p class="leading-relaxed">
+              Guarda este ficheiro com o nome <span class="font-mono text-gold-200">index.html</span> na mesma pasta das 15 fotos (<span class="font-mono text-xs">.jpg</span>) e dos 5 vídeos (<span class="font-mono text-xs">.mp4</span>) com os nomes exatos — ou cria um ficheiro <span class="font-mono text-gold-200">.zip</span> com tudo dentro.
+            </p>
+          </li>
+          <li class="rounded-2xl bg-wine-950/60 border border-gold-400/20 p-4 space-y-1.5">
+            <span class="inline-block font-mono text-xs text-gold-300">02 • PUBLICAR</span>
+            <p class="leading-relaxed">
+              No navegador, abre o <span class="text-gold-200 font-medium">Netlify Drop</span> (ou GitHub Pages), escolhe <em>“A zip or HTML file”</em> ou <em>“A folder”</em> e envia os ficheiros para gerar o link público.
+            </p>
+          </li>
+          <li class="rounded-2xl bg-wine-950/60 border border-gold-400/20 p-4 space-y-1.5">
+            <span class="inline-block font-mono text-xs text-gold-300">03 • ENVIAR À SULEMA</span>
+            <p class="leading-relaxed">
+              Copia o link gerado e envia à Sulema pelo WhatsApp ou mensagem privada, juntamente com o teu áudio final descarregado.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- RODAPÉ COM REFERÊNCIA DISCRETA AO LINK PARTILHADO -->
+    <footer class="text-center text-xs text-blush-200/60 pb-6 space-y-2">
+      <p>Feito com todo o amor para celebrar os 18 anos da Sulema ♥️</p>
+      <p>
+        Referência partilhada:
+        <a
+          href="https://share.gemini.google/31Kov04I7Cjg"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-gold-300/90 hover:text-gold-200 underline underline-offset-2"
+        >
+          share.gemini.google/31Kov04I7Cjg
+        </a>
+      </p>
+    </footer>
+  </main>
+
+  <!-- BARRA FIXA DISCRETA DE MÚSICA DE FUNDO ("Dangerously in Love — Beyoncé (ritmo calmo)") -->
+  <div class="fixed bottom-0 left-0 right-0 z-30 border-t border-gold-400/35 bg-wine-950/95 backdrop-blur-md shadow-[0_-10px_30px_rgba(0,0,0,0.45)]">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          id="bg-play-btn"
+          type="button"
+          onclick="toggleBackgroundMusic()"
+          aria-label="Reproduzir ou pausar música de fundo"
+          class="w-10 h-10 rounded-full bg-gold-400 hover:bg-gold-300 text-wine-950 flex items-center justify-center font-bold shadow shrink-0 transition active:scale-95"
+        >
+          ▶
+        </button>
+        <div class="min-w-0">
+          <p class="text-xs sm:text-sm font-semibold text-blush-50 truncate">
+            Dangerously in Love — Beyoncé (ritmo calmo)
+          </p>
+          <p id="bg-music-status" class="text-[11px] text-gold-300/85 truncate">
+            Ritmo calmo pronto (0.90x) • Carrega o teu MP3 ou toca o piano suave
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3 ml-auto">
+        <!-- Controlo de velocidade (ritmo calmo: 0.75x a 1.0x) -->
+        <div class="flex items-center gap-1.5 bg-wine-900/75 border border-gold-400/25 rounded-full px-2.5 py-1">
+          <span class="text-[11px] text-gold-200 font-medium">Ritmo</span>
+          <input
+            id="bg-speed-slider"
+            type="range"
+            min="0.75"
+            max="1.0"
+            step="0.01"
+            value="0.90"
+            oninput="updateMusicSpeed(this.value)"
+            aria-label="Velocidade da música de fundo"
+            class="gold-slider w-16 sm:w-20"
+          />
+          <span id="bg-speed-label" class="text-[11px] font-mono text-gold-300 w-9 text-right">0.90x</span>
+        </div>
+
+        <!-- Controlo de volume -->
+        <div class="hidden md:flex items-center gap-2">
+          <span class="text-xs text-gold-300">🔊</span>
+          <input
+            id="bg-volume-slider"
+            type="range"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.45"
+            oninput="updateMusicVolume(this.value)"
+            aria-label="Volume da música de fundo"
+            class="gold-slider w-20"
+          />
+        </div>
+
+        <label class="cursor-pointer px-3 py-1.5 rounded-full bg-wine-800 hover:bg-wine-700 border border-gold-300/35 text-gold-200 text-xs font-medium transition active:scale-95">
+          🎵 Carregar MP3 / Áudio
+          <input type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg" onchange="handleBgMp3Upload(event)" class="hidden" />
+        </label>
+
+        <a
+          href="https://www.youtube.com/results?search_query=Beyonce+Dangerously+in+Love"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3 py-1.5 rounded-full bg-blush-200/15 hover:bg-blush-200/25 border border-blush-200/30 text-blush-100 text-xs font-medium transition"
+        >
+          Ouvir no YouTube ↗
+        </a>
+      </div>
+    </div>
+    <audio id="bg-audio-el" loop preload="metadata"></audio>
+  </div>
+
+  <!-- Lightbox em ecrã inteiro para Fotos e Vídeos -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-wine-950/95 backdrop-blur-md p-4" onclick="closeLightboxOnBackdrop(event)">
+    <div class="relative w-full max-w-4xl flex flex-col items-center gap-4">
+      <button
+        type="button"
+        onclick="closeLightbox()"
+        aria-label="Fechar visualização"
+        class="self-end w-10 h-10 rounded-full bg-wine-800/90 hover:bg-gold-400 hover:text-wine-950 text-gold-200 flex items-center justify-center font-bold transition"
+      >
+        ✕
+      </button>
+
+      <div id="lightbox-media-box" class="w-full flex items-center justify-center max-h-[70vh] overflow-hidden rounded-2xl border border-gold-400/30 bg-black/50">
+        <!-- Injetado via JS -->
+      </div>
+
+      <div class="w-full max-w-2xl">
+        <label for="lightbox-caption-input" class="sr-only">Legenda editável</label>
+        <input
+          id="lightbox-caption-input"
+          type="text"
+          oninput="saveLightboxCaption(this.value)"
+          placeholder="Escreve uma legenda para esta memória..."
+          class="w-full text-center rounded-xl bg-wine-900/90 border border-gold-400/35 px-4 py-2.5 text-sm sm:text-base text-blush-50 focus:outline-none focus:border-gold-300"
+        />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       DADOS DA GALERIA (15 FOTOS E 5 VÍDEOS COM OS NOMES EXATOS ENVIADOS)
+    ========================================================================= */
+    const photoNames = [
+      '1000971061.jpg', '1000971062.jpg', '1000971065.jpg', '1000971064.jpg', '1000971066.jpg',
+      '1000971054.jpg', '1000971057.jpg', '1000971045.jpg', '1000971050.jpg', '1000971049.jpg',
+      '1000971048.jpg', '1000971047.jpg', '1000971046.jpg', '1000971059.jpg', '1000971058.jpg'
+    ];
+
+    const videoNames = [
+      '1000971060.mp4', '1000971063.mp4', '1000971053.mp4', '1000971052.mp4', '1000971051.mp4'
+    ];
+
+    const mediaState = {
+      photos: photoNames.map((name, i) => ({
+        id: `photo-${i}`,
+        fileName: name,
+        src: name,
+        caption: `Memória especial #${i + 1}`
+      })),
+      videos: videoNames.map((name, i) => ({
+        id: `video-${i}`,
+        fileName: name,
+        src: name,
+        caption: `Vídeo inesquecível #${i + 1}`
+      })),
+      storyPhotoIds: [],
+      activeTab: 'photos',
+      lightboxItem: null
+    };
+
+    /* =========================================================================
+       CARDS NARRATIVOS (MENSAGEM DIVIDIDA EM 5 CARDS COM FOTOS ALEATÓRIAS E VÍDEOS)
+    ========================================================================= */
+    function getRandomDistinctPhotoIds(count) {
+      const pool = mediaState.photos.map((p) => p.id);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool.slice(0, count);
+    }
+
+    function ensureStoryPhotoIds() {
+      if (mediaState.storyPhotoIds.length !== 3) {
+        mediaState.storyPhotoIds = getRandomDistinctPhotoIds(3);
+      }
+    }
+
+    function shuffleStoryPhotos() {
+      mediaState.storyPhotoIds = getRandomDistinctPhotoIds(3);
+      renderStoryCards();
+      spawnCelebrationBurst(35);
+      showToast('Fotos embaralhadas aleatoriamente nos cards! 🔀', '✨');
+    }
+
+    function findPhotoById(id) {
+      return mediaState.photos.find((p) => p.id === id) || mediaState.photos[0];
+    }
+
+    function findVideoByName(fileName) {
+      return mediaState.videos.find((v) => v.fileName === fileName) || mediaState.videos[0];
+    }
+
+    function renderStoryCards() {
+      const container = document.getElementById('story-cards-container');
+      if (!container) return;
+      ensureStoryPhotoIds();
+
+      const photoCard1 = findPhotoById(mediaState.storyPhotoIds[0]);
+      const photoCard3 = findPhotoById(mediaState.storyPhotoIds[1]);
+      const photoCard5 = findPhotoById(mediaState.storyPhotoIds[2]);
+
+      const vidCard2 = findVideoByName('1000971060.mp4');
+      const vidCard3 = findVideoByName('1000971063.mp4');
+      const vidCard4 = findVideoByName('1000971053.mp4');
+      const vidCard5a = findVideoByName('1000971052.mp4');
+      const vidCard5b = findVideoByName('1000971051.mp4');
+
+      const cards = [
+        {
+          badge: 'Card 1 • O Começo',
+          title: 'A Maior Dádiva',
+          text: 'A vida tem um jeito lindo e inescapável de nos surpreender, sabe? Viver já é uma dádiva, mas ser a Sulema é, sem dúvida, a maior dádiva que existe 😭😹😹',
+          mediaHtml: buildStoryPhotoHtml(photoCard1)
+        },
+        {
+          badge: 'Card 2 • 18 Anos',
+          title: 'O Teu Coração Bondoso',
+          text: 'Fico sem palavras ao ver esses 18 anos chegando. É sinal de que estás a crescer, a ganhar responsabilidade e a abrir novas etapas, mas o teu coração continua sendo o teu maior tesouro. Nunca conheci alguém tão bondoso como o teu, meu amor—alguém que se importa tanto com os outros e vibra com a felicidade de quem está à volta.',
+          mediaHtml: buildStoryVideoHtml(vidCard2)
+        },
+        {
+          badge: 'Card 3 • Bênção e Apoio',
+          title: 'Estou Aqui Para Ti',
+          text: 'Que Deus te abençoe e ilumine cada passo teu hoje e sempre. Que afaste os teus medos e te encha de força, coragem e paz. Eu sei que esta fase traz desafios, mas não precisas carregar tudo sozinha: confia em mim, estou aqui para ti, hoje e sempre.',
+          mediaHtml: `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${buildStoryPhotoHtml(photoCard3)}
+              ${buildStoryVideoHtml(vidCard3)}
+            </div>
+          `
+        },
+        {
+          badge: 'Card 4 • Declaração',
+          title: 'Do Fundo do Meu Coração',
+          text: 'Te amo, te amo, te amoo!',
+          highlight: true,
+          mediaHtml: buildStoryVideoHtml(vidCard4)
+        },
+        {
+          badge: 'Card 5 • Minha Bebé',
+          title: 'Feliz Aniversário, Meu Amor ♥️🎊',
+          text: 'Feliz aniversário, meu amor ♥️🎊 Fazer 18 anos não é fácil, mas aos olhos de quem te ama, o cuidado nunca muda—mesmo agora sendo maior de idade, vou continuar a cuidar de ti sempre como a minha bebé.',
+          mediaHtml: `
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${buildStoryVideoHtml(vidCard5a)}
+              ${buildStoryVideoHtml(vidCard5b)}
+              ${buildStoryPhotoHtml(photoCard5)}
+            </div>
+          `
+        }
+      ];
+
+      container.innerHTML = cards.map((card, idx) => `
+        <article class="letter-paper relative rounded-3xl border border-gold-300/65 p-6 sm:p-9 text-wine-950 transition duration-500 hover:shadow-2xl">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-wine-900 text-gold-200 text-[11px] font-semibold uppercase tracking-[0.18em]">
+              ${escapeHtml(card.badge)}
+            </span>
+            <span class="text-gold-500 text-sm font-serif italic">0${idx + 1} / 05</span>
+          </div>
+
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-wine-900 mb-3">
+            ${escapeHtml(card.title)}
+          </h3>
+
+          <p class="font-serif ${card.highlight ? 'text-2xl sm:text-3xl font-bold text-wine-700 text-center py-3' : 'text-lg sm:text-[1.25rem] leading-[1.8] text-wine-900'} mb-6">
+            ${escapeHtml(card.text)}
+          </p>
+
+          ${card.mediaHtml}
+        </article>
+      `).join('');
+    }
+
+    function buildStoryPhotoHtml(photo) {
+      return `
+        <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-wine-950/90 border border-gold-400/35">
+          <img
+            src="${escapeHtml(photo.src)}"
+            alt="${escapeHtml(photo.caption)}"
+            onclick="openLightbox('photos', '${photo.id}')"
+            onerror="handleMediaError(this)"
+            class="w-full h-full object-cover cursor-pointer transition duration-500 hover:scale-105"
+          />
+          <div class="fallback-ui hidden absolute inset-0 flex flex-col items-center justify-center text-center p-3 bg-gradient-to-br from-wine-900 to-wine-800/95 text-blush-50">
+            <span class="text-2xl mb-1.5">📷</span>
+            <p class="text-[11px] font-mono text-gold-200 break-all mb-2">${escapeHtml(photo.fileName)}</p>
+            <label class="cursor-pointer px-3 py-1 rounded-full bg-gold-400 text-wine-950 text-[11px] font-semibold hover:bg-gold-300 transition">
+              Carregar foto
+              <input type="file" accept="image/*" onchange="replaceSingleMedia(event, 'photos', '${photo.id}')" class="hidden" />
+            </label>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildStoryVideoHtml(video) {
+      return `
+        <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-wine-950/90 border border-gold-400/35">
+          <video
+            src="${escapeHtml(video.src)}"
+            controls
+            playsinline
+            preload="metadata"
+            onerror="handleMediaError(this)"
+            class="w-full h-full object-cover"
+          ></video>
+          <div class="fallback-ui hidden absolute inset-0 flex flex-col items-center justify-center text-center p-3 bg-gradient-to-br from-wine-900 to-wine-800/95 text-blush-50">
+            <span class="text-2xl mb-1.5">🎬</span>
+            <p class="text-[11px] font-mono text-gold-200 break-all mb-2">${escapeHtml(video.fileName)}</p>
+            <label class="cursor-pointer px-3 py-1 rounded-full bg-gold-400 text-wine-950 text-[11px] font-semibold hover:bg-gold-300 transition">
+              Carregar vídeo
+              <input type="file" accept="video/*" onchange="replaceSingleMedia(event, 'videos', '${video.id}')" class="hidden" />
+            </label>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       TOAST / FEEDBACK ELEGANTE
+    ========================================================================= */
+    let toastTimer = null;
+    function showToast(msg, icon = '♥️') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 4000);
+    }
+
+    function hideToast() {
+      document.getElementById('toast').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       1. PARTÍCULAS DE FUNDO E CONFETES / CORAÇÕES ("Abrir a Surpresa")
+    ========================================================================= */
+    function initAmbientParticles() {
+      const container = document.getElementById('ambient-particles');
+      const symbols = ['♥️', '✨', '♡', '✦'];
+      const count = window.innerWidth < 640 ? 12 : 20;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-heart text-gold-300/35';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.fontSize = `${10 + Math.random() * 14}px`;
+        el.style.animationDuration = `${11 + Math.random() * 14}s`;
+        el.style.animationDelay = `${Math.random() * 10}s`;
+        container.appendChild(el);
+      }
+    }
+
+    const canvas = document.getElementById('celebration-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function spawnCelebrationBurst(amount = 85) {
+      const palette = ['#d8b263', '#f5e1b5', '#fba8c1', '#ffd0de', '#e11d48'];
+      for (let i = 0; i < amount; i++) {
+        const isHeart = Math.random() < 0.32;
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * canvas.height * 0.45,
+          vx: (Math.random() - 0.5) * 3.4,
+          vy: 1.8 + Math.random() * 3.6,
+          size: isHeart ? 12 + Math.random() * 10 : 6 + Math.random() * 7,
+          rotation: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.14,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          isHeart,
+          opacity: 0.95
+        });
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx + Math.sin(p.y * 0.02) * 0.5;
+        p.y += p.vy;
+        p.rotation += p.spin;
+
+        ctx.save();
+        ctx.globalAlpha = p.opacity;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+
+        if (p.isHeart) {
+          ctx.font = `${p.size}px serif`;
+          ctx.fillStyle = p.color;
+          ctx.fillText('♥', -p.size / 2, p.size / 2);
+        } else {
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+        }
+
+        ctx.restore();
+
+        if (p.y > canvas.height + 30) {
+          particles.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    function openSurprise() {
+      spawnCelebrationBurst(100);
+      showToast('Feliz 18.º aniversário, Sulema! ♥️🎊', '🎉');
+      if (!isBgPlaying) {
+        toggleBackgroundMusic();
+      }
+      document.getElementById('carta').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       2. RENDERIZAÇÃO DA GALERIA (15 FOTOS E 5 VÍDEOS)
+    ========================================================================= */
+    function switchGalleryTab(tab) {
+      mediaState.activeTab = tab;
+      const photosPanel = document.getElementById('photos-panel');
+      const videosPanel = document.getElementById('videos-panel');
+      const tabPhotos = document.getElementById('tab-photos');
+      const tabVideos = document.getElementById('tab-videos');
+
+      if (tab === 'photos') {
+        photosPanel.classList.remove('hidden');
+        videosPanel.classList.add('hidden');
+        tabPhotos.className = 'flex-1 md:flex-initial px-5 py-2.5 rounded-xl font-semibold text-sm transition bg-gold-400 text-wine-950 shadow';
+        tabVideos.className = 'flex-1 md:flex-initial px-5 py-2.5 rounded-xl font-semibold text-sm transition bg-wine-800/70 text-blush-100 hover:bg-wine-800';
+      } else {
+        videosPanel.classList.remove('hidden');
+        photosPanel.classList.add('hidden');
+        tabVideos.className = 'flex-1 md:flex-initial px-5 py-2.5 rounded-xl font-semibold text-sm transition bg-gold-400 text-wine-950 shadow';
+        tabPhotos.className = 'flex-1 md:flex-initial px-5 py-2.5 rounded-xl font-semibold text-sm transition bg-wine-800/70 text-blush-100 hover:bg-wine-800';
+      }
+    }
+
+    function renderGallery() {
+      renderPhotosPanel();
+      renderVideosPanel();
+    }
+
+    function renderPhotosPanel() {
+      const panel = document.getElementById('photos-panel');
+      panel.innerHTML = '';
+
+      mediaState.photos.forEach((photo) => {
+        const card = document.createElement('figure');
+        card.className = 'group rounded-2xl overflow-hidden border border-gold-400/25 bg-wine-900/60 shadow-lg flex flex-col transition hover:-translate-y-1 hover:border-gold-300/55';
+
+        card.innerHTML = `
+          <div class="relative aspect-[4/3] w-full bg-wine-950/80 overflow-hidden">
+            <img
+              src="${escapeHtml(photo.src)}"
+              alt="${escapeHtml(photo.caption)}"
+              onclick="openLightbox('photos', '${photo.id}')"
+              onerror="handleMediaError(this)"
+              class="w-full h-full object-cover cursor-pointer transition duration-500 group-hover:scale-105"
+            />
+            <div class="fallback-ui hidden absolute inset-0 flex flex-col items-center justify-center text-center p-4 bg-gradient-to-br from-wine-900 to-wine-800/90">
+              <span class="text-3xl mb-2">📷</span>
+              <p class="text-xs font-mono text-gold-200 break-all mb-2">${escapeHtml(photo.fileName)}</p>
+              <label class="cursor-pointer px-3 py-1.5 rounded-full bg-gold-400 text-wine-950 text-xs font-semibold hover:bg-gold-300 transition">
+                Selecionar foto
+                <input type="file" accept="image/*" onchange="replaceSingleMedia(event, 'photos', '${photo.id}')" class="hidden" />
+              </label>
+            </div>
+          </div>
+          <figcaption class="p-3.5 flex items-center justify-between gap-2">
+            <input
+              type="text"
+              value="${escapeHtml(photo.caption)}"
+              oninput="updateCaption('photos', '${photo.id}', this.value)"
+              aria-label="Legenda da foto"
+              class="w-full bg-transparent text-xs sm:text-sm text-blush-100 border-b border-transparent hover:border-gold-400/40 focus:border-gold-300 focus:outline-none py-0.5"
+            />
+            <span class="text-[10px] font-mono text-gold-300/60 shrink-0">${escapeHtml(photo.fileName)}</span>
+          </figcaption>
+        `;
+        panel.appendChild(card);
+      });
+    }
+
+    function renderVideosPanel() {
+      const panel = document.getElementById('videos-panel');
+      panel.innerHTML = '';
+
+      mediaState.videos.forEach((video) => {
+        const card = document.createElement('figure');
+        card.className = 'group rounded-2xl overflow-hidden border border-gold-400/25 bg-wine-900/60 shadow-lg flex flex-col transition hover:-translate-y-1 hover:border-gold-300/55';
+
+        card.innerHTML = `
+          <div class="relative aspect-[4/3] w-full bg-wine-950/80 overflow-hidden">
+            <video
+              src="${escapeHtml(video.src)}"
+              controls
+              playsinline
+              preload="metadata"
+              onerror="handleMediaError(this)"
+              class="w-full h-full object-cover"
+            ></video>
+            <div class="fallback-ui hidden absolute inset-0 flex flex-col items-center justify-center text-center p-4 bg-gradient-to-br from-wine-900 to-wine-800/90">
+              <span class="text-3xl mb-2">🎬</span>
+              <p class="text-xs font-mono text-gold-200 break-all mb-2">${escapeHtml(video.fileName)}</p>
+              <label class="cursor-pointer px-3 py-1.5 rounded-full bg-gold-400 text-wine-950 text-xs font-semibold hover:bg-gold-300 transition">
+                Selecionar vídeo
+                <input type="file" accept="video/*" onchange="replaceSingleMedia(event, 'videos', '${video.id}')" class="hidden" />
+              </label>
+            </div>
+          </div>
+          <figcaption class="p-3.5 flex items-center justify-between gap-2">
+            <input
+              type="text"
+              value="${escapeHtml(video.caption)}"
+              oninput="updateCaption('videos', '${video.id}', this.value)"
+              aria-label="Legenda do vídeo"
+              class="w-full bg-transparent text-xs sm:text-sm text-blush-100 border-b border-transparent hover:border-gold-400/40 focus:border-gold-300 focus:outline-none py-0.5"
+            />
+            <button
+              type="button"
+              onclick="openLightbox('videos', '${video.id}')"
+              class="text-xs text-gold-300 hover:text-gold-200 shrink-0 px-2 py-0.5 rounded border border-gold-400/30"
+              title="Ver em ecrã inteiro"
+            >
+              ⛶
+            </button>
+          </figcaption>
+        `;
+        panel.appendChild(card);
+      });
+    }
+
+    function handleMediaError(el) {
+      el.classList.add('hidden');
+      const fallback = el.parentElement.querySelector('.fallback-ui');
+      if (fallback) fallback.classList.remove('hidden');
+    }
+
+    function replaceSingleMedia(event, type, id) {
+      const file = event.target.files?.[0];
+      event.target.value = '';
+      if (!file) return;
+      const item = mediaState[type].find((m) => m.id === id);
+      if (!item) return;
+      item.src = URL.createObjectURL(file);
+      renderGallery();
+      renderStoryCards();
+      showToast(`${file.name} carregado com sucesso!`, '✨');
+    }
+
+    function handleBatchMediaUpload(event) {
+      const files = Array.from(event.target.files || []);
+      event.target.value = '';
+      processBatchFiles(files);
+    }
+
+    function onDropzoneOver(e) {
+      e.preventDefault();
+      document.getElementById('media-dropzone').classList.add('border-gold-300', 'bg-wine-800/50');
+    }
+
+    function onDropzoneLeave(e) {
+      e.preventDefault();
+      document.getElementById('media-dropzone').classList.remove('border-gold-300', 'bg-wine-800/50');
+    }
+
+    function onDropzoneDrop(e) {
+      e.preventDefault();
+      document.getElementById('media-dropzone').classList.remove('border-gold-300', 'bg-wine-800/50');
+      const files = Array.from(e.dataTransfer?.files || []);
+      processBatchFiles(files);
+    }
+
+    function processBatchFiles(files) {
+      if (!files.length) return;
+      let count = 0;
+
+      files.forEach((file) => {
+        const lower = file.name.toLowerCase();
+        const url = URL.createObjectURL(file);
+
+        if (file.type.startsWith('image/')) {
+          const match = mediaState.photos.find((p) => p.fileName.toLowerCase() === lower);
+          if (match) {
+            match.src = url;
+          } else {
+            const emptySlot = mediaState.photos.find((p) => !p.src.startsWith('blob:'));
+            if (emptySlot) emptySlot.src = url;
+          }
+          count++;
+        } else if (file.type.startsWith('video/')) {
+          const match = mediaState.videos.find((v) => v.fileName.toLowerCase() === lower);
+          if (match) {
+            match.src = url;
+          } else {
+            const emptySlot = mediaState.videos.find((v) => !v.src.startsWith('blob:'));
+            if (emptySlot) emptySlot.src = url;
+          }
+          count++;
+        }
+      });
+
+      renderGallery();
+      renderStoryCards();
+      spawnCelebrationBurst(40);
+      showToast(`${count} ${count === 1 ? 'ficheiro carregado' : 'ficheiros carregados'} na galeria!`, '📸');
+    }
+
+    function updateCaption(type, id, value) {
+      const item = mediaState[type].find((m) => m.id === id);
+      if (item) item.caption = value;
+    }
+
+    /* =========================================================================
+       LIGHTBOX EM ECRÃ INTEIRO
+    ========================================================================= */
+    function openLightbox(type, id) {
+      const item = mediaState[type].find((m) => m.id === id);
+      if (!item) return;
+
+      mediaState.lightboxItem = { type, id };
+      const box = document.getElementById('lightbox-media-box');
+      if (type === 'photos') {
+        box.innerHTML = `<img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption)}" class="max-h-[70vh] w-auto object-contain" />`;
+      } else {
+        box.innerHTML = `<video src="${escapeHtml(item.src)}" controls autoplay playsinline class="max-h-[70vh] w-full object-contain"></video>`;
+      }
+
+      document.getElementById('lightbox-caption-input').value = item.caption;
+      const modal = document.getElementById('lightbox');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function saveLightboxCaption(value) {
+      if (!mediaState.lightboxItem) return;
+      updateCaption(mediaState.lightboxItem.type, mediaState.lightboxItem.id, value);
+      renderGallery();
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('lightbox-media-box').innerHTML = '';
+      mediaState.lightboxItem = null;
+    }
+
+    function closeLightboxOnBackdrop(e) {
+      if (e.target.id === 'lightbox') closeLightbox();
+    }
+
+    /* =========================================================================
+       3. LEITOR DE MÚSICA DE FUNDO (MP3 LOCAL + MELODIA SUAVE WEB AUDIO API)
+    ========================================================================= */
+    const bgAudioEl = document.getElementById('bg-audio-el');
+    let bgAudioCtx = null;
+    let synthTimer = null;
+    let isBgPlaying = false;
+    let usingCustomMp3 = false;
+    let bgVolume = 0.45;
+    let bgSpeed = 0.90;
+    let synthStep = 0;
+
+    // Acordes românticos suaves de piano/pad em andamento calmo
+    const romanticNotes = [
+      261.63, 329.63, 392.00, 493.88,
+      220.00, 261.63, 329.63, 392.00,
+      174.61, 220.00, 261.63, 349.23,
+      196.00, 246.94, 293.66, 392.00
+    ];
+
+    function handleBgMp3Upload(event) {
+      const file = event.target.files?.[0];
+      event.target.value = '';
+      if (!file) return;
+
+      stopRomanticSynth();
+      usingCustomMp3 = true;
+      bgAudioEl.src = URL.createObjectURL(file);
+      bgAudioEl.volume = bgVolume;
+      bgAudioEl.playbackRate = bgSpeed;
+      bgAudioEl.play().then(() => {
+        isBgPlaying = true;
+        document.getElementById('bg-play-btn').textContent = '❚❚';
+        document.getElementById('bg-music-status').textContent = `A tocar (${bgSpeed.toFixed(2)}x): ${file.name}`;
+        showToast(`Música carregada em ritmo calmo (${bgSpeed.toFixed(2)}x)!`, '🎵');
+      }).catch(() => {
+        document.getElementById('bg-music-status').textContent = `Pronto (${bgSpeed.toFixed(2)}x): ${file.name}`;
+      });
+    }
+
+    function updateMusicSpeed(val) {
+      bgSpeed = Number(val);
+      bgAudioEl.playbackRate = bgSpeed;
+      const label = document.getElementById('bg-speed-label');
+      if (label) label.textContent = `${bgSpeed.toFixed(2)}x`;
+      if (usingCustomMp3 && isBgPlaying) {
+        document.getElementById('bg-music-status').textContent = `A tocar em ritmo calmo (${bgSpeed.toFixed(2)}x)`;
+      }
+    }
+
+    function toggleBackgroundMusic() {
+      const btn = document.getElementById('bg-play-btn');
+      const status = document.getElementById('bg-music-status');
+
+      if (usingCustomMp3) {
+        if (bgAudioEl.paused) {
+          bgAudioEl.volume = bgVolume;
+          bgAudioEl.playbackRate = bgSpeed;
+          bgAudioEl.play();
+          isBgPlaying = true;
+          btn.textContent = '❚❚';
+          status.textContent = `A tocar em ritmo calmo (${bgSpeed.toFixed(2)}x)`;
+        } else {
+          bgAudioEl.pause();
+          isBgPlaying = false;
+          btn.textContent = '▶';
+          status.textContent = 'Música em pausa';
+        }
+        return;
+      }
+
+      if (isBgPlaying) {
+        stopRomanticSynth();
+        btn.textContent = '▶';
+        status.textContent = 'Piano suave em pausa';
+      } else {
+        startRomanticSynth();
+        btn.textContent = '❚❚';
+        status.textContent = `A tocar piano/pad calmo (${bgSpeed.toFixed(2)}x)`;
+      }
+    }
+
+    function startRomanticSynth() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!bgAudioCtx) bgAudioCtx = new AudioCtx();
+      if (bgAudioCtx.state === 'suspended') bgAudioCtx.resume();
+
+      isBgPlaying = true;
+      const playNext = () => {
+        if (!isBgPlaying || usingCustomMp3) return;
+        const freq = romanticNotes[synthStep % romanticNotes.length];
+        synthStep++;
+
+        const now = bgAudioCtx.currentTime;
+        const osc = bgAudioCtx.createOscillator();
+        const gain = bgAudioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        const vol = Math.max(0.01, bgVolume * 0.12);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.85);
+
+        osc.connect(gain);
+        gain.connect(bgAudioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.9);
+
+        const intervalMs = Math.round(920 / Math.max(0.75, bgSpeed));
+        synthTimer = setTimeout(playNext, intervalMs);
+      };
+      playNext();
+    }
+
+    function stopRomanticSynth() {
+      isBgPlaying = false;
+      clearTimeout(synthTimer);
+    }
+
+    function updateMusicVolume(val) {
+      bgVolume = Number(val);
+      bgAudioEl.volume = bgVolume;
+    }
+
+    /* =========================================================================
+       4. ÁUDIOS / MENSAGENS DE VOZ (GRAVADOR + UPLOAD + DESCARREGAR FINAL)
+    ========================================================================= */
+    let voiceRecorder = null;
+    let voiceChunks = [];
+    let voiceClockTimer = null;
+    let voiceSecs = 0;
+
+    async function toggleVoiceRecording() {
+      if (voiceRecorder && voiceRecorder.state === 'recording') {
+        voiceRecorder.stop();
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Usa o botão "Importar áudio" caso o navegador não suporte gravação.', '🎙️');
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        voiceChunks = [];
+        voiceRecorder = new MediaRecorder(stream);
+
+        voiceRecorder.ondataavailable = (e) => {
+          if (e.data.size > 0) voiceChunks.push(e.data);
+        };
+
+        voiceRecorder.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop());
+          clearInterval(voiceClockTimer);
+          document.getElementById('recording-indicator').classList.add('hidden');
+          document.getElementById('recording-indicator').classList.remove('flex');
+          document.getElementById('voice-record-label').textContent = 'Gravar mensagem de voz';
+          document.getElementById('voice-record-dot').className = 'w-2.5 h-2.5 rounded-full bg-wine-900';
+
+          const blob = new Blob(voiceChunks, { type: 'audio/webm' });
+          addVoiceItem(`Meu_Audio_Para_Sulema_${formatTime(voiceSecs).replace(':', 'm')}s.webm`, URL.createObjectURL(blob));
+          showToast('Áudio final pronto! Podes ouvir e descarregar abaixo.', '🎙️');
+        };
+
+        voiceRecorder.start();
+        voiceSecs = 0;
+        document.getElementById('recording-clock').textContent = '00:00';
+        document.getElementById('recording-indicator').classList.remove('hidden');
+        document.getElementById('recording-indicator').classList.add('flex');
+        document.getElementById('voice-record-label').textContent = 'Parar gravação';
+        document.getElementById('voice-record-dot').className = 'w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping';
+
+        voiceClockTimer = setInterval(() => {
+          voiceSecs++;
+          document.getElementById('recording-clock').textContent = formatTime(voiceSecs);
+        }, 1000);
+      } catch (err) {
+        showToast('Permissão de microfone recusada. Podes importar um ficheiro de áudio.', '🎙️');
+      }
+    }
+
+    function handleVoiceFilesUpload(event) {
+      const files = Array.from(event.target.files || []);
+      event.target.value = '';
+      files.forEach((f) => addVoiceItem(f.name, URL.createObjectURL(f)));
+      if (files.length) showToast(`${files.length} áudio(s) carregado(s)!`, '🎙️');
+    }
+
+    function addVoiceItem(title, url) {
+      const hint = document.getElementById('voice-empty-hint');
+      if (hint) hint.remove();
+
+      const list = document.getElementById('voice-list');
+      const row = document.createElement('div');
+      row.className = 'rounded-2xl bg-wine-950/75 border border-gold-400/30 p-4 flex flex-col gap-3';
+      row.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <p class="text-sm font-semibold text-gold-200 truncate">🎙️ ${escapeHtml(title)}</p>
+          <a
+            href="${escapeHtml(url)}"
+            download="${escapeHtml(title)}"
+            class="self-start sm:self-auto px-4 py-1.5 rounded-full bg-gold-400 hover:bg-gold-300 text-wine-950 text-xs font-semibold transition active:scale-95"
+          >
+            ⬇️ Descarregar áudio final
+          </a>
+        </div>
+        <audio src="${escapeHtml(url)}" controls class="w-full h-10"></audio>
+      `;
+      list.prepend(row);
+    }
+
+    /* =========================================================================
+       5. COPIAR DEDICATÓRIA & GUARDAR COMO INDEX.HTML
+    ========================================================================= */
+    function copyDedication() {
+      const text = [
+        'Feliz 18.º Aniversário, Sulema ♥️🎊',
+        '',
+        'A vida tem um jeito lindo e inescapável de nos surpreender, sabe? Viver já é uma dádiva, mas ser a Sulema é, sem dúvida, a maior dádiva que existe 😭😹😹',
+        '',
+        'Fico sem palavras ao ver esses 18 anos chegando. É sinal de que estás a crescer, a ganhar responsabilidade e a abrir novas etapas, mas o teu coração continua sendo o teu maior tesouro. Nunca conheci alguém tão bondoso como o teu, meu amor—alguém que se importa tanto com os outros e vibra com a felicidade de quem está à volta.',
+        '',
+        'Que Deus te abençoe e ilumine cada passo teu hoje e sempre. Que afaste os teus medos e te encha de força, coragem e paz. Eu sei que esta fase traz desafios, mas não precisas carregar tudo sozinha: confia em mim, estou aqui para ti, hoje e sempre.',
+        '',
+        'Te amo, te amo, te amoo!',
+        '',
+        'Feliz aniversário, meu amor ♥️🎊 Fazer 18 anos não é fácil, mas aos olhos de quem te ama, o cuidado nunca muda—mesmo agora sendo maior de idade, vou continuar a cuidar de ti sempre como a minha bebé.'
+      ].join('\n');
+
+      try {
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.style.position = 'fixed';
+        helper.style.left = '-9999px';
+        document.body.appendChild(helper);
+        helper.select();
+        document.execCommand('copy');
+        document.body.removeChild(helper);
+        showToast('Dedicatória copiada! Pronta para enviar à Sulema ♥️', '📋');
+      } catch (err) {
+        showToast('Não foi possível copiar automaticamente.', '📋');
+      }
+    }
+
+    function downloadHtmlSource() {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'index.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Ficheiro index.html transferido!', '⬇️');
+      } catch (err) {
+        showToast('Usa a opção de guardar/exportar do editor para obter o ficheiro.', '⬇️');
+      }
+    }
+
+    /* =========================================================================
+       UTILITÁRIOS & REVEAL NO SCROLL
+    ========================================================================= */
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function setupScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('DOMContentLoaded', () => {
+      resizeCanvas();
+      initAmbientParticles();
+      renderStoryCards();
+      renderGallery();
+      setupScrollReveal();
+      animateParticles();
+    });
+  </script>
+</body>
+</html>
